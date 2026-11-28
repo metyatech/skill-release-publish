@@ -28,9 +28,12 @@ installation as the task target.
 
 ## Inspect the existing release convention
 
-Check the repository's version source, prior tags or releases, release notes
-or changelog, build and packaging scripts, and target distribution channel.
-Follow its established workflow instead of introducing a new one.
+Inspect only the conventions and sources relevant to the requested stage.
+Check the version source when selecting a version; inspect tags or hosted
+releases when creating or verifying those objects. Inspect build or packaging
+scripts and package contents when artifact preparation or publication
+requires them. Check the distribution destination's conventions when relevant,
+and follow the repository's existing workflow instead of introducing a new one.
 
 Choose a version only when requested or required. Follow the repository's
 convention. For semantic versions, use the compatibility impact of the
@@ -70,10 +73,12 @@ repair, republishing, or installation changes.
 After each requested external stage, verify that exact result at the intended
 destination. For tag creation, confirm the exact tag points to the intended
 commit. For hosted release creation, confirm the exact release refers to the
-intended tag and assets. For publication, confirm the exact target and version;
-where meaningful, verify the published artifact can be downloaded or installed
-in an isolated temporary environment and its primary behavior works. A
-tag-only or hosted-release-only task does not require publication. Report what
-was verified and any remaining required stages. Update a local or global
-installation only when explicitly requested or named as the task target, then
-verify that installation.
+intended tag and includes any requested or expected assets. For publication,
+confirm the exact target and version. Installable published packages must meet
+the global clean-install and behavior-verification requirements. For
+non-installable artifacts, verify retrieval and the expected format or behavior
+as applicable; do not require an inapplicable installation check. A tag-only or
+hosted-release-only task does not require publication. Report what was verified
+and any remaining required stages. Update a local or global installation only
+when explicitly requested or named as the task target, then verify that
+installation.
