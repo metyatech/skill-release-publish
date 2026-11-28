@@ -1,18 +1,29 @@
 ---
 name: release-publish
-description: Prepare releases, choose versions, create hosted releases, publish artifacts, or verify published releases. Use for release workflows, not general repository setup or development.
+description: Prepare releases, select a release version, create tags or hosted releases, publish artifacts, or verify releases. Use for release workflows, not general repository setup or development.
 ---
 
 # Release and publish workflow
+
+Follow the global `release-and-publication` rules for required packaging
+hygiene, version and breaking-change documentation, tag alignment, and
+applicable published-package delivery and clean-install verification. Follow
+`quality-and-verification` for verification and security-control decisions.
+This skill separates requested release stages and does not expand
+authorization. If a required stage is outside the requested or authorized
+scope, stop at that boundary, report the completed authorized stages and list
+the remaining stages. Do not report the overall package release complete
+without evidence for its required stages.
 
 ## Establish intent and target
 
 Identify whether the user wants to prepare a release, bump a version, create a
 tag or hosted release, publish an artifact, or verify an existing release.
-Treat these as separate actions. A request to prepare a release or bump a
-version does not authorize publication. Do not publish or update an installed
-copy unless the user explicitly requests that action or names the installation
-as the task target.
+Treat these as separate actions. Preparing a release or bumping a version does
+not authorize tag creation, hosted release creation, artifact publication, or
+local or global installation updates. Perform each stage only when explicitly
+requested. Do not change an installed copy unless the user explicitly requests
+that update or names the installation as the task target.
 
 ## Inspect the existing release convention
 
@@ -29,13 +40,13 @@ scope is materially unclear, explain the choices and ask before choosing.
 ## Prepare the requested artifact
 
 Select checks and metadata for the actual artifact, ecosystem, repository
-convention, and requested action. For a registry package, inspect the exact
-package contents and required metadata with the ecosystem's existing packing
-preview or equivalent. Validate an executable entrypoint only when the artifact
-publishes a CLI. Add release notes or changelog entries only when the project
-convention calls for them. Run repository-required release gates and focused
-checks relevant to the included changes. Do not add scanners, CI, metadata,
-documentation, or checks solely because a release is planned.
+convention, and requested stage, following the global requirements above. For
+a registry package, inspect the exact package contents and required metadata
+with the ecosystem's existing packing preview or equivalent. Validate an
+executable entrypoint only when the artifact publishes a CLI. Add release
+notes or changelog entries only when the project convention calls for them.
+Run repository-required release gates and focused checks relevant to the
+included changes.
 
 Before an external action, confirm the target, version, artifact contents,
 destination, and available authorization. Perform only the explicitly
@@ -51,37 +62,3 @@ can be downloaded or installed in an isolated temporary environment and that
 its primary behavior works. Report what was verified and what was not. Do not
 change a local or global installation unless separately requested or named as
 the task target.
-
-## Planning model
-
-Use this model to keep the requested action, target, checks, and authorization
-clear. It describes planning state; it does not define an API or require adding
-code to the repository.
-
-```ts
-type ReleaseIntent = {
-  action: 'prepare' | 'version-bump' | 'create-release' | 'publish' | 'verify';
-  target: string;
-  version?: string;
-  explicitExternalAction: boolean;
-  artifactChecks: readonly string[];
-  authorizationConfirmed: boolean;
-  postPublishChecks: readonly string[];
-};
-```
-
-## Decision flow
-
-```mermaid
-flowchart TD
- A[Identify requested release action and target] --> B[Inspect existing repository release convention]
- B --> C[Choose version and artifact-specific preparation]
- C --> D[Verify artifact contents, relevant checks, and authorization]
- D --> E{Is external publication explicitly requested?}
- E -- No --> F[Stop after preparation; report ready state]
- E -- Yes --> G{Target and permissions are clear and checks pass?}
- G -- No --> H[Stop before publication; report exact blocker]
- G -- Yes --> I[Publish only requested artifact]
- I --> J[Verify exact published version and useful artifact behavior]
- J --> K[Update local installation only if separately requested]
-```
