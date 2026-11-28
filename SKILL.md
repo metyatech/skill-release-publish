@@ -5,15 +5,15 @@ description: Prepare releases, select a release version, create tags or hosted r
 
 # Release and publish workflow
 
-Follow the global `release-and-publication` rules for required packaging
-hygiene, version and breaking-change documentation, tag alignment, and
-applicable published-package delivery and clean-install verification. Follow
-`quality-and-verification` for verification and security-control decisions.
-This skill separates requested release stages and does not expand
-authorization. If a required stage is outside the requested or authorized
-scope, stop at that boundary, report the completed authorized stages and list
-the remaining stages. Do not report the overall package release complete
-without evidence for its required stages.
+All applicable global `release-and-publication` requirements govern packaging,
+versioning and breaking-change documentation, tags, trusted publishing where
+applicable, and end-to-end delivery and clean-install verification.
+`quality-and-verification` governs required checks and security-control
+decisions. This skill separates requested release stages and does not expand
+authorization. If a required stage falls outside the requested or authorized
+scope, stop at that boundary, report completed authorized stages, and list
+remaining stages. Do not report the overall package release complete without
+evidence for its required stages.
 
 ## Establish intent and target
 
@@ -21,9 +21,10 @@ Identify whether the user wants to prepare a release, bump a version, create a
 tag or hosted release, publish an artifact, or verify an existing release.
 Treat these as separate actions. Preparing a release or bumping a version does
 not authorize tag creation, hosted release creation, artifact publication, or
-local or global installation updates. Perform each stage only when explicitly
-requested. Do not change an installed copy unless the user explicitly requests
-that update or names the installation as the task target.
+local or global installation updates. Treat installation updates as a separate
+stage. Perform each stage only when explicitly requested. Do not change an
+installed copy unless the user explicitly requests that update or names the
+installation as the task target.
 
 ## Inspect the existing release convention
 
@@ -48,17 +49,31 @@ notes or changelog entries only when the project convention calls for them.
 Run repository-required release gates and focused checks relevant to the
 included changes.
 
-Before an external action, confirm the target, version, artifact contents,
-destination, and available authorization. Perform only the explicitly
-requested action. If the target, permission, authentication, or artifact
-readiness is missing or unclear, stop before acting and report the specific
-blocker. Do not assume credentials exist.
+Before each requested external mutation, confirm that stage's target, required
+inputs, destination, authorization, and available permission or authentication.
+Check artifact contents and readiness when preparing or publishing an
+artifact; do not impose those checks on tag-only actions. Perform only the
+explicitly requested stage. If a required value or access is missing or
+unclear, stop before mutation and report the specific blocker. Do not assume
+credentials exist.
 
-## Verify publication
+## Verify an existing release
 
-After publication, verify that the exact version, tag, or hosted release exists
-at the intended destination. Where meaningful, verify the published artifact
-can be downloaded or installed in an isolated temporary environment and that
-its primary behavior works. Report what was verified and what was not. Do not
-change a local or global installation unless separately requested or named as
-the task target.
+For a verification-only request, inspect the exact requested version, tag,
+hosted release, or artifact at the intended destination. Compare its identity
+and contents with the repository's expected release where available. Report
+verified facts and gaps without mutation. Verification does not authorize
+repair, republishing, or installation changes.
+
+## Verify requested release stages
+
+After each requested external stage, verify that exact result at the intended
+destination. For tag creation, confirm the exact tag points to the intended
+commit. For hosted release creation, confirm the exact release refers to the
+intended tag and assets. For publication, confirm the exact target and version;
+where meaningful, verify the published artifact can be downloaded or installed
+in an isolated temporary environment and its primary behavior works. A
+tag-only or hosted-release-only task does not require publication. Report what
+was verified and any remaining required stages. Update a local or global
+installation only when explicitly requested or named as the task target, then
+verify that installation.
