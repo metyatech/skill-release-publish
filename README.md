@@ -4,14 +4,14 @@ An [Agent Skill](https://agentskills.io) for preparing releases, selecting versi
 
 ## Usage
 
-Use `release-publish` for release workflows, not general repository setup or development. Request the specific stage you need:
+Use `release-publish` for release workflows, not general repository setup or development. It supports these stages:
 
 - Prepare a release or select a version.
 - Create a Git tag or hosted release.
 - Publish an artifact.
 - Verify an existing release without changing it.
 
-Preparing a release or bumping a version does not authorize subsequent publication or installation changes. Each stage is performed only when requested. Verification depends on the artifact and requested stage; installation checks apply to installable published packages, and local or global installation updates require explicit authorization.
+Explicitly stage-limited and verification-only requests remain bounded to their stated scope. Otherwise follow the normal delivery chain defined by the global `posture-and-delivery` rules. Verify each applicable stage and distinguish clean-install verification from an authorized live installation update.
 
 See [SKILL.md](SKILL.md) for the workflow and the global `release-and-publication` and `quality-and-verification` rules for applicable requirements.
 
