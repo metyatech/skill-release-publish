@@ -42,8 +42,13 @@ a registry package, inspect the exact package contents and required metadata
 with the ecosystem's existing packing preview or equivalent. Validate an
 executable entrypoint only when the artifact publishes a CLI. Add release
 notes or changelog entries only when the project convention calls for them.
-Run repository-required release gates and focused checks relevant to the
-included changes.
+Compare delivery inputs and behavior against the last delivered revision;
+include generated artifacts and their inputs, package contents, and deployment
+configuration. Determine which delivery stages are necessary before selecting a
+version or starting a release. For reusable verification evidence, identify
+the verified revision, relevant inputs, dependencies, conditions, and result.
+Run any remaining release-specific checks and mandatory gates; do not substitute
+a different artifact or environment for required evidence.
 
 Before each authorized external mutation, confirm its target, required inputs,
 destination and available permission/authentication. Check artifact contents
